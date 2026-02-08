@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keshav - Video Editor Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #09090b;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: #C99B56;
+            color: black;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(39, 39, 42, 0.5);
+            background-color: rgba(9, 9, 11, 0.8);
+            transition: all 0.3s;
+        }
+
+        nav.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            height: 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 0.625rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #C99B56;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -0.25rem;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #C99B56;
+            transition: width 0.2s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            color: black;
+            font-size: 0.625rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            background-color: #C99B56;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 10px 15px -3px rgba(201, 155, 86, 0.1);
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        .mobile-menu {
+            display: none;
+            background-color: #09090b;
+            border-bottom: 1px solid #27272a;
+            padding: 1.5rem;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu button {
+            background: none;
+            border: none;
+            color: white;
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            padding: 0.5rem 0;
+        }
+
+        .mobile-menu button:last-child {
+            color: #C99B56;
+        }
+
+        /* Hero Section */
+        #hero {
+            padding-top: 8rem;
+            padding-bottom: 5rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            #hero {
+                padding-top: 12rem;
+                padding-bottom: 8rem;
+            }
+        }
+
+        .hero-content {
+            max-width: 56rem;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            letter-spacing: -0.025em;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 6rem;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #a1a1aa;
+            margin-bottom: 3rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.75;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            color: black;
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background-color: #C99B56;
+            border: none;
+            cursor: pointer;
+            transition: filter 0.2s;
+        }
+
+        @media (min-width: 640px) {
+            .btn-primary {
+                width: auto;
+            }
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            background-color: #18181b;
+            border: 1px solid #27272a;
+            color: white;
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        @media (min-width: 640px) {
+            .btn-secondary {
+                width: auto;
+            }
+        }
+
+        .btn-secondary:hover {
+            background-color: #27272a;
+        }
+
+        /* Stats Banner */
+        .stats-banner {
+            border-top: 1px solid #27272a;
+            border-bottom: 1px solid #27272a;
+            background-color: rgba(24, 24, 27, 0.3);
+        }
+
+        .stats-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .stats-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: bold;
+            color: #C99B56;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .stat-value {
+                font-size: 3rem;
+            }
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #71717a;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        /* Short Form Section */
+        #short-form {
+            padding: 6rem 1.5rem;
+            background-color: rgba(24, 24, 27, 0.2);
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .section-header {
+                text-align: left;
+            }
+        }
+
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -0.025em;
+        }
+
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 2.25rem;
+            }
+        }
+
+        .section-subtitle {
+            color: #a1a1aa;
+        }
+
+        .short-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .short-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .short-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .short-card {
+            position: relative;
+            aspect-ratio: 9/16;
+            background-color: #18181b;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid #27272a;
+            transition: all 0.3s;
+            display: block;
+            text-decoration: none;
+        }
+
+        .short-card:hover {
+            border-color: rgba(201, 155, 86, 0.5);
+        }
+
+        .short-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 0.5s;
+        }
+
+        .short-card:hover .short-card-bg {
+            transform: scale(1.1);
+        }
+
+        .short-card-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), transparent, rgba(0,0,0,0.9));
+        }
+
+        .play-button {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+
+        .short-card:hover .play-button {
+            opacity: 1;
+        }
+
+        .play-circle {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: rgba(201, 155, 86, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .play-icon {
+            width: 2rem;
+            height: 2rem;
+            margin-left: 0.25rem;
+        }
+
+        .short-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 1.5rem;
+            width: 100%;
+            transform: translateY(0.5rem);
+            transition: transform 0.3s;
+            z-index: 20;
+        }
+
+        .short-card:hover .short-card-content {
+            transform: translateY(0);
+        }
+
+        .short-card-style {
+            font-size: 0.625rem;
+            font-weight: bold;
+            color: #C99B56;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+        }
+
+        .short-card-title {
+            font-weight: bold;
+            font-size: 1.125rem;
+            color: white;
+            line-height: 1.25;
+            filter: drop-shadow(0 4px 3px rgba(0,0,0,0.7));
+        }
+
+        /* Long Form Section */
+        #long-form {
+            padding: 6rem 1.5rem;
+            border-top: 1px solid rgba(24, 24, 27, 0.5);
+        }
+
+        .long-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .long-header {
+                text-align: left;
+            }
+        }
+
+        .long-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: white;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 768px) {
+            .long-title {
+                font-size: 3rem;
+            }
+        }
+
+        .long-subtitle {
+            color: #a1a1aa;
+            max-width: 42rem;
+            line-height: 1.75;
+        }
+
+        .long-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .long-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .long-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .long-card-thumbnail {
+            position: relative;
+            aspect-ratio: 16/9;
+            border-radius: 1rem;
+            border: 1px solid #27272a;
+            transition: all 0.3s;
+            overflow: hidden;
+            background-color: #18181b;
+        }
+
+        .long-card:hover .long-card-thumbnail {
+            border-color: rgba(201, 155, 86, 0.4);
+        }
+
+        .long-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .long-card:hover .long-card-bg {
+            transform: scale(1.05);
+        }
+
+        .long-play-button {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .long-card:hover .long-play-button {
+            opacity: 1;
+        }
+
+        .long-play-icon {
+            width: 3rem;
+            height: 3rem;
+            color: #C99B56;
+            fill: #C99B56;
+        }
+
+        .long-card-title {
+            font-size: 1.125rem;
+            font-weight: bold;
+            transition: color 0.3s;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .long-card:hover .long-card-title {
+            color: #C99B56;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 6rem 1.5rem;
+            background-color: #09090b;
+            border-top: 1px solid rgba(24, 24, 27, 0.3);
+        }
+
+        .contact-container {
+            max-width: 56rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        @media (min-width: 768px) {
+            .contact-title {
+                font-size: 3.75rem;
+            }
+        }
+
+        .contact-subtitle {
+            color: #71717a;
+            font-size: 1rem;
+            margin-bottom: 3rem;
+            max-width: 36rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-links {
+                gap: 2rem;
+            }
+        }
+
+        .contact-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            background-color: #121212;
+            border: 1px solid rgba(39, 39, 42, 0.5);
+            transition: all 0.3s;
+            width: 8rem;
+            text-decoration: none;
+        }
+
+        @media (min-width: 768px) {
+            .contact-link {
+                width: 10rem;
+            }
+        }
+
+        .contact-link:hover {
+            border-color: rgba(201, 155, 86, 0.5);
+            transform: translateY(-0.25rem);
+        }
+
+        .contact-icon-wrapper {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background-color: #18181b;
+            border: 1px solid #27272a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover .contact-icon-wrapper {
+            background-color: #C99B56;
+        }
+
+        .contact-icon {
+            width: 1rem;
+            height: 1rem;
+            color: #C99B56;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover .contact-icon {
+            color: black;
+        }
+
+        .contact-label {
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.625rem;
+            color: #71717a;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover .contact-label {
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid rgba(24, 24, 27, 0.5);
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #3f3f46;
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5em;
+        }
+
+        .accent {
+            color: #C99B56;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div></div>
+            <div class="nav-links">
+                <button class="nav-link" onclick="scrollToSection('short-form')">Short Form</button>
+                <button class="nav-link" onclick="scrollToSection('long-form')">Long Form</button>
+                <button class="contact-btn" onclick="scrollToSection('contact')">Contact Me</button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg id="close-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <button onclick="scrollToSection('short-form')">Short Form</button>
+            <button onclick="scrollToSection('long-form')">Long Form</button>
+            <button onclick="scrollToSection('contact')">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Hi, I am <span class="accent">Keshav.</span></h1>
+            <p class="hero-subtitle">
+                I edit short-form and long-form videos built on strong hooks, clean pacing, and retention-focused storytelling.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('short-form')">View Short Form</button>
+                <button class="btn-secondary" onclick="scrollToSection('long-form')">View Long Form</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <div class="stats-banner">
+        <div class="stats-container">
+            <div>
+                <div class="stat-value"><span id="views-counter">0</span>M+</div>
+                <div class="stat-label">Views Generated</div>
+            </div>
+            <div>
+                <div class="stat-value">AI-Integrated</div>
+                <div class="stat-label">Workflow Status</div>
+            </div>
+            <div>
+                <div class="stat-value"><span id="videos-counter">0</span>+</div>
+                <div class="stat-label">Videos Delivered</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Short Form Content -->
+    <section id="short-form">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Short Form Content</h2>
+                <p class="section-subtitle">Reels and Shorts designed to stop the scroll.</p>
+            </div>
+            <div class="short-grid" id="short-grid"></div>
+        </div>
+    </section>
+
+    <!-- Long Form Section -->
+    <section id="long-form">
+        <div class="section-container">
+            <div class="long-header">
+                <h2 class="long-title">Long Form Content</h2>
+                <p class="long-subtitle">Pacing and sound design that maintains high AVD.</p>
+            </div>
+            <div class="long-grid" id="long-grid"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-container">
+            <h2 class="contact-title">Let's work together</h2>
+            <p class="contact-subtitle">
+                Ready to take your content to the next level? Connect with me directly.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:7keshavyadav@gmail.com" class="contact-link">
+                    <div class="contact-icon-wrapper">
+                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <span class="contact-label">Email</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/keshav12/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <div class="contact-icon-wrapper">
+                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </div>
+                    <span class="contact-label">LinkedIn</span>
+                </a>
+
+                <a href="https://www.instagram.com/iamkshav/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <div class="contact-icon-wrapper">
+                        <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </div>
+                    <span class="contact-label">Instagram</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">© 2024 Keshav Edits • Built for retention</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // EDIT YOUR CONTENT HERE
+        // ==========================================
+        
+        // Short Form Videos
+        const shortFormProjects = [
+            { 
+                id: 1, 
+                title: "Sam Altman on Future of Coding", 
+                style: "Podcast Clip", 
+                link: "https://www.youtube.com/shorts/49hBVjqMNAE" 
+            },
+            { 
+                id: 2, 
+                title: "AI Avatar Matcha", 
+                style: "AI Generations", 
+                link: "https://youtu.be/h_TYMVHFNA8" 
+            },
+            { 
+                id: 3, 
+                title: "Teaching India Financial Tech", 
+                style: "Explainer reel", 
+                link: "https://www.youtube.com/shorts/T39Iqio_fVs" 
+            },
+        ];
+
+        // Long Form Videos
+        const longFormProjects = [
+            { 
+                id: 1, 
+                title: "Actually, everything is a wrapper…", 
+                link: "https://youtu.be/hRKlffMezxQ" 
+            },
+            { 
+                id: 2, 
+                title: "I Spent 5 Days With The 0.0001% In A Secret City...", 
+                link: "https://youtu.be/J4Hd5wudIrk?si=fmGQUFEjve3qAwSS" 
+            },
+            { 
+                id: 3, 
+                title: "5 Things India Should Learn From Silicon Valley", 
+                link: "https://youtu.be/vgr8Rxjx3sI" 
+            }
+        ];
+
+        // ==========================================
+        // UTILITY FUNCTIONS
+        // ==========================================
+
+        // Get YouTube thumbnail
+        function getYTThumb(url) {
+            if (!url || url === "#") return null;
+            const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|\/shorts\/)([^#&?]*).*/;
+            const match = url.match(regExp);
+            const id = (match && match[2].length === 11) ? match[2] : null;
+            return id ? `https://img.youtube.com/vi/${id}/0.jpg` : null;
+        }
+
+        // Counter animation
+        function animateCounter(elementId, end, duration = 800, suffix = "") {
+            const element = document.getElementById(elementId);
+            let startTimestamp = null;
+            
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.textContent = Math.floor(progress * end);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            
+            window.requestAnimationFrame(step);
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                closeMenu();
+            }
+        }
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            menu.classList.toggle('open');
+            
+            if (menu.classList.contains('open')) {
+                menuIcon.style.display = 'none';
+                closeIcon.style.display = 'block';
+            } else {
+                menuIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            }
+        }
+
+        function closeMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            menu.classList.remove('open');
+            menuIcon.style.display = 'block';
+            closeIcon.style.display = 'none';
+        }
+
+        // ==========================================
+        // RENDER CONTENT
+        // ==========================================
+
+        // Render short form videos
+        function renderShortForm() {
+            const grid = document.getElementById('short-grid');
+            
+            shortFormProjects.forEach(project => {
+                const thumbnail = getYTThumb(project.link);
+                
+                const card = document.createElement('a');
+                card.href = project.link;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.className = 'short-card';
+                
+                card.innerHTML = `
+                    <div class="short-card-bg" style="background-image: url(${thumbnail})"></div>
+                    <div class="short-card-gradient"></div>
+                    <div class="play-button">
+                        <div class="play-circle">
+                            <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black" stroke="black">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="short-card-content">
+                        <div class="short-card-style">${project.style}</div>
+                        <h3 class="short-card-title">${project.title}</h3>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Render long form videos
+        function renderLongForm() {
+            const grid = document.getElementById('long-grid');
+            
+            longFormProjects.forEach(project => {
+                const thumbnail = getYTThumb(project.link);
+                
+                const card = document.createElement('a');
+                card.href = project.link;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.className = 'long-card';
+                
+                card.innerHTML = `
+                    <div class="long-card-thumbnail">
+                        ${thumbnail ? `<div class="long-card-bg" style="background-image: url(${thumbnail})"></div>` : ''}
+                        <div class="long-play-button">
+                            <svg class="long-play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="long-card-title">${project.title}</h3>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show navbar
+            setTimeout(() => {
+                document.getElementById('navbar').classList.remove('hidden');
+            }, 100);
+
+            // Animate counters
+            animateCounter('views-counter', 100, 800);
+            animateCounter('videos-counter', 300, 800);
+
+            // Render content
+            renderShortForm();
+            renderLongForm();
+        });
+    </script>
+</body>
+</html>
